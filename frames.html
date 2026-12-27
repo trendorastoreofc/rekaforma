@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kenang · Rekaforma</title>
 <meta name="description" content="Kenang, Purnama and Sudut: frames for the 2 × 6 inch photobooth strip. Turn them, change the colour, and try your own strip.">
-<meta name="theme-color" content="#a8463f">
+<meta name="theme-color" content="#f3f1ed">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap" rel="stylesheet">
@@ -39,8 +39,8 @@
       <canvas id="canvas" tabindex="0" role="img" aria-label="The frame in 3D. Drag, or use the left and right arrow keys, to turn it." hidden></canvas>
       <p class="cue" id="cue" hidden>Drag to turn it</p>
       <div class="tools-row">
-        <label class="btn cream" id="pickLabel"><span id="pickText">Try your own strip</span><input class="sr" type="file" accept="image/*" id="pick"></label>
-        <button class="btn outline" type="button" id="lift" hidden>Lift the strip out</button>
+        <label class="btn" id="pickLabel"><span id="pickText">Try your own strip</span><input class="sr" type="file" accept="image/*" id="pick"></label>
+        <button class="btn ghost" type="button" id="lift" hidden>Lift the strip out</button>
       </div>
     </div>
 
@@ -96,8 +96,8 @@
 
 <footer class="footer">
   <div class="wrap">
-    <span class="logo big" role="img" aria-label="Rekaforma"></span>
     <div class="top">
+      <div class="sig" role="img" aria-label="Rekaforma"><span class="logo" aria-hidden="true"></span></div>
       <div><h4>Chapter 2</h4><ul><li><a href="frames.html#kenang">Kenang</a></li><li><a href="frames.html#purnama">Purnama</a></li><li><a href="frames.html#sudut">Sudut</a></li></ul></div>
       <div><h4>Chapter 1</h4><ul><li><a href="product.html#sun">Sunflower</a></li><li><a href="product.html#sak">Sakura</a></li><li><a href="product.html#dai">Daisy</a></li></ul></div>
       <div><h4>Help</h4><ul><li><a href="help.html#delivery">Delivery</a></li><li><a href="help.html#returns">Returns</a></li><li><a href="help.html#contact">Contact</a></li></ul></div>
@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', function () {
     document.title = f.name + ' · Rekaforma';
     $('name').textContent = f.name; $('holdsText').textContent = f.holds; $('price').textContent = RF.framePrice(st.f);
     $('about').textContent = m.about; $('sHold').textContent = m.hold; $('sParts').textContent = m.parts; $('sSize').textContent = f.size; $('sHow').textContent = m.how;
-    $('colName').textContent = c.name; $('stage').style.setProperty('--field', c.field);
+    $('colName').textContent = c.name;
     $('still').src = RF.img(id()); $('still').alt = f.name + ' in ' + c.name;
     document.querySelectorAll('.tabs3 button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.f === st.f); });
     var box = $('sws'); box.innerHTML = '';
@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (window.RF3D && RF3D.ok) {
     try {
       $('canvas').hidden = false;
-      view = RF3D.mount($('canvas'), { pad: 1.4, shift: 0.09, shadow: '#1a0f0c', onturn: function () { $('cue').classList.add('off'); } });
+      view = RF3D.mount($('canvas'), { pad: 1.4, shift: 0.09, shadow: '#3b2f27', shadowOpacity: .2, onturn: function () { $('cue').classList.add('off'); } });
       view.use(st.f); view.paper(mine || A, mine ? null : B, function () { $('stage').classList.add('live'); $('cue').hidden = false; $('lift').hidden = false; });
     } catch (e) { $('canvas').hidden = true; view = null; }
   }

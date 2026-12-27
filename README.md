@@ -15,7 +15,7 @@ python3 -m http.server 8000
 - `assets/img/logo-*.svg` logo traced from the brand PNGs, recoloured with CSS masks
 - `assets/js/frames3d.js` the live 3D. The three builders are copied from the "Rekaforma Photo Strip Frames" design file; if a frame changes there, copy its builder here again
 - `assets/js/strip.js` crops a visitor's own photo in the browser; nothing is uploaded
-- `assets/img/frames` Chapter 2 photos, one per colour for the bag, and the two sample strips (drawn, not real people). Re-shoot with `node tools/render/frames.js jobs.json outdir`
+- `assets/img/frames` Chapter 2 photos, one per colour for the bag, all on one stone backdrop (settings in `tools/render/frames-jobs.json`), and the two sample strips (drawn, not real people). Re-shoot with `node tools/render/frames.js jobs.json outdir`
 - `assets/img/studio` plinth and close-up renders on the stone backdrop
 - `assets/img/flower` product renders on transparent backgrounds, `assets/img/spin` 36-frame 360° turns
 - `tools/render` the scripts that made the renders from the Flower Clicker 3D model. They need `parts.js` (the model data exported from the Flower Clicker artifact, not committed: 10 MB) and `three@0.147.0` installed beside them.

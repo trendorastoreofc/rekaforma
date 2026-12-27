@@ -14,35 +14,35 @@
     'flower-dai': { flower: 'dai', meaning: 'For new beginnings.', name: 'Flower Clicker, Daisy', short: 'Daisy', price: 1500, tint: '#dcd6cb', dot: '#f4f1e8', line: 'White petals, yellow centre, green band' }
   };
   /* Chapter 2. price is in sen; null shows "Price soon" and keeps the frame out of the bag.
-     colours: key, name, frame colour, block colour (two-colour sets only), backdrop on the frames page */
+     colours: key, name, frame colour, block colour (two-colour sets only) */
   RF.FRAMES = {
     kenang: { name: 'Kenang', price: null, holds: 'Holds one strip', line: 'To remember, fondly.', size: '93 × 180 × 39 mm', colours: [
-      { key: 'putih-kayu', name: 'Putih dan kayu', hex: '#f1eee6', base: '#ae835b', field: '#93382f' },
-      { key: 'terakota-coklat', name: 'Terakota dan coklat', hex: '#b15533', base: '#4d3324', field: '#7d3a22' },
-      { key: 'beige-zaitun', name: 'Beige dan zaitun', hex: '#e8dbb7', base: '#68724d', field: '#525b3a' },
-      { key: 'putih-burgundy', name: 'Putih dan burgundy', hex: '#f1eee6', base: '#9d2235', field: '#6d1c29' },
-      { key: 'latte', name: 'Latte', hex: '#d3b7a7', base: null, field: '#a4806c' },
-      { key: 'ivory', name: 'Ivory', hex: '#f1eee6', base: null, field: '#93382f' },
-      { key: 'zaitun', name: 'Zaitun', hex: '#68724d', base: null, field: '#525b3a' },
-      { key: 'koko', name: 'Koko', hex: '#6f5034', base: null, field: '#4a3423' },
-      { key: 'butter', name: 'Butter', hex: '#f3e2a0', base: null, field: '#cfae58' } ] },
+      { key: 'putih-kayu', name: 'Putih dan kayu', hex: '#f1eee6', base: '#ae835b' },
+      { key: 'terakota-coklat', name: 'Terakota dan coklat', hex: '#b15533', base: '#4d3324' },
+      { key: 'beige-zaitun', name: 'Beige dan zaitun', hex: '#e8dbb7', base: '#68724d' },
+      { key: 'putih-burgundy', name: 'Putih dan burgundy', hex: '#f1eee6', base: '#9d2235' },
+      { key: 'latte', name: 'Latte', hex: '#d3b7a7', base: null },
+      { key: 'ivory', name: 'Ivory', hex: '#f1eee6', base: null },
+      { key: 'zaitun', name: 'Zaitun', hex: '#68724d', base: null },
+      { key: 'koko', name: 'Koko', hex: '#6f5034', base: null },
+      { key: 'butter', name: 'Butter', hex: '#f3e2a0', base: null } ] },
     purnama: { name: 'Purnama', price: null, holds: 'Holds one strip, with a tray', line: 'The full moon.', size: '122 × 176 × 72 mm', colours: [
-      { key: 'butter', name: 'Butter', hex: '#f3e2a0', base: null, field: '#cfae58' },
-      { key: 'putih', name: 'Putih', hex: '#f1eee6', base: null, field: '#93382f' },
-      { key: 'kelabu', name: 'Kelabu muda', hex: '#d1d3d5', base: null, field: '#878d93' },
-      { key: 'terakota', name: 'Terakota', hex: '#b15533', base: null, field: '#7d3a22' },
-      { key: 'koko', name: 'Koko', hex: '#6f5034', base: null, field: '#4a3423' } ] },
+      { key: 'putih', name: 'Putih', hex: '#f1eee6', base: null },
+      { key: 'butter', name: 'Butter', hex: '#f3e2a0', base: null },
+      { key: 'kelabu', name: 'Kelabu muda', hex: '#d1d3d5', base: null },
+      { key: 'terakota', name: 'Terakota', hex: '#b15533', base: null },
+      { key: 'koko', name: 'Koko', hex: '#6f5034', base: null }  ] },
     sudut: { name: 'Sudut', price: null, holds: 'Holds two strips', line: 'A corner of your own.', size: '122 × 168 × 59 mm', colours: [
-      { key: 'zaitun', name: 'Zaitun', hex: '#68724d', base: null, field: '#525b3a' },
-      { key: 'latte', name: 'Latte', hex: '#d3b7a7', base: null, field: '#a4806c' },
-      { key: 'ivory', name: 'Ivory', hex: '#f1eee6', base: null, field: '#93382f' },
-      { key: 'koko', name: 'Koko', hex: '#6f5034', base: null, field: '#4a3423' },
-      { key: 'butter', name: 'Butter', hex: '#f3e2a0', base: null, field: '#cfae58' } ] }
+      { key: 'ivory', name: 'Ivory', hex: '#f1eee6', base: null },
+      { key: 'zaitun', name: 'Zaitun', hex: '#68724d', base: null },
+      { key: 'latte', name: 'Latte', hex: '#d3b7a7', base: null },
+      { key: 'koko', name: 'Koko', hex: '#6f5034', base: null },
+      { key: 'butter', name: 'Butter', hex: '#f3e2a0', base: null }  ] }
   };
   /* every frame colour is its own line in the bag, with an id like "kenang:putih-kayu" */
   Object.keys(RF.FRAMES).forEach(function (k) {
     var f = RF.FRAMES[k];
-    f.colours.forEach(function (c) { RF.CATALOG[k + ':' + c.key] = { frame: k, colour: c.key, name: f.name + ', ' + c.name, short: f.name, price: f.price, tint: '#efe3cd', dot: c.hex }; });
+    f.colours.forEach(function (c) { RF.CATALOG[k + ':' + c.key] = { frame: k, colour: c.key, name: f.name + ', ' + c.name, short: f.name, price: f.price, tint: '#e3dcd1', dot: c.hex }; });
   });
   /* display copies of shop-config.json; the server recalculates delivery itself */
   RF.FREE_OVER = 4500;

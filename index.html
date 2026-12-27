@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rekaforma · Frames for photobooth strips</title>
 <meta name="description" content="Frames for the 2 × 6 inch photobooth strip: Kenang, Purnama and Sudut. Designed and printed in small batches in our little studio.">
-<meta name="theme-color" content="#a8463f">
+<meta name="theme-color" content="#f3f1ed">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 </head>
-<body class="on-brick">
+<body>
 
 <div class="announce">Free delivery in Peninsular Malaysia over RM45<span class="xtra"> · Small batches, never restocked</span></div>
 
@@ -39,8 +39,8 @@
         <h1>Take it out of your phone case.</h1>
         <p>You know the one. Four photos, too close together, someone laughing. We made it a place to stand.</p>
         <div class="acts">
-          <a class="btn cream" href="frames.html">See the frames</a>
-          <label class="btn outline">Try your own strip<input class="sr" type="file" accept="image/*" data-strip></label>
+          <a class="btn" href="frames.html">See the frames</a>
+          <label class="btn ghost">Try your own strip<input class="sr" type="file" accept="image/*" data-strip></label>
         </div>
       </div>
       <div class="stage" id="heroStage">
@@ -62,30 +62,30 @@
         <span class="cap"><b>Kenang</b><span>One strip, leaning back on a block</span><span data-price="kenang"></span></span>
       </a>
       <a href="frames.html#purnama">
-        <img src="assets/img/frames/purnama.webp" alt="Purnama: a butter yellow frame rising out of a small round-cornered tray" width="900" height="1260" loading="lazy">
-        <span class="cap dark-cap"><b>Purnama</b><span>One strip, with a tray for rings and keys</span><span data-price="purnama"></span></span>
+        <img src="assets/img/frames/purnama.webp" alt="Purnama: an ivory frame rising out of a small round-cornered tray" width="900" height="1260" loading="lazy">
+        <span class="cap"><b>Purnama</b><span>One strip, with a tray for rings and keys</span><span data-price="purnama"></span></span>
       </a>
       <a href="frames.html#sudut">
-        <img src="assets/img/frames/sudut.webp" alt="Sudut: an olive green frame with two wings around a fluted corner, holding two strips" width="900" height="1260" loading="lazy">
+        <img src="assets/img/frames/sudut.webp" alt="Sudut: an ivory frame with two wings around a fluted corner, holding two strips" width="900" height="1260" loading="lazy">
         <span class="cap"><b>Sudut</b><span>Two strips, around a corner</span><span data-price="sudut"></span></span>
       </a>
       <div class="yours" id="yours">
         <b>The fourth one is yours.</b>
         <p id="yoursText">Choose a photo of your strip and see it in the frame. It never leaves your device.</p>
-        <label class="btn cream">Choose a photo<input class="sr" type="file" accept="image/*" data-strip></label>
+        <label class="btn">Choose a photo<input class="sr" type="file" accept="image/*" data-strip></label>
       </div>
     </div>
   </section>
 
-  <section class="holds" style="margin-top:clamp(72px,9vw,136px)">
-    <img src="assets/img/frames/drop.webp" alt="A photo strip half way into a terracotta Kenang frame, sliding in from the top" width="1100" height="1375" loading="lazy">
+  <section class="section wrap"><div class="holds">
+    <img src="assets/img/frames/drop.webp" alt="A photo strip half way into an ivory Kenang frame, sliding in from the top" width="1100" height="1375" loading="lazy">
     <div class="txt">
       <h2 class="t1">In from the top. That is all.</h2>
       <p class="copy-l">The strip drops into a hidden pocket and is held along both long edges, so a fan will not move it. No glue, no tape, no clips.</p>
     </div>
-  </section>
+  </div></section>
 
-  <section class="section wrap">
+  <section class="wrap" style="padding-bottom:clamp(80px,11vw,160px)">
     <div class="trio">
       <figure><img src="assets/img/frames/detail-block.webp" alt="Close-up of Kenang's block, with fine grooves and the engraved rekaforma logo" width="1000" height="1000" loading="lazy"><figcaption><b>Kenang leans back 6°</b><p>Enough to face you from a desk or a bedside table. Lift the frame out of its block to pack it flat.</p></figcaption></figure>
       <figure><img src="assets/img/frames/detail-tray.webp" alt="Close-up of Purnama's tray holding a key and two rings" width="1000" height="1000" loading="lazy"><figcaption><b>Purnama holds the small things</b><p>A 12 mm deep tray for the rings you take off and the keys you always lose.</p></figcaption></figure>
@@ -126,8 +126,8 @@
 
 <footer class="footer">
   <div class="wrap">
-    <span class="logo big" role="img" aria-label="Rekaforma"></span>
     <div class="top">
+      <div class="sig" role="img" aria-label="Rekaforma"><span class="logo" aria-hidden="true"></span></div>
       <div><h4>Chapter 2</h4><ul><li><a href="frames.html#kenang">Kenang</a></li><li><a href="frames.html#purnama">Purnama</a></li><li><a href="frames.html#sudut">Sudut</a></li></ul></div>
       <div><h4>Chapter 1</h4><ul><li><a href="product.html#sun">Sunflower</a></li><li><a href="product.html#sak">Sakura</a></li><li><a href="product.html#dai">Daisy</a></li></ul></div>
       <div><h4>Help</h4><ul><li><a href="help.html#delivery">Delivery</a></li><li><a href="help.html#returns">Returns</a></li><li><a href="help.html#contact">Contact</a></li></ul></div>
@@ -149,7 +149,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function fourth(src) {
     yours.classList.add('has');
-    yours.style.backgroundImage = 'linear-gradient(to top, rgba(26,16,13,.88), rgba(26,16,13,.12) 70%), url(' + src + ')';
+    yours.style.backgroundImage = 'linear-gradient(to top, rgba(243,241,237,.96) 34%, rgba(243,241,237,0) 72%), url(' + src + ')';
     document.getElementById('yoursText').innerHTML = 'Now see it in <a href="frames.html#kenang">all three frames</a>.';
   }
   if (mine) fourth(mine);
@@ -157,7 +157,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (window.RF3D && RF3D.ok) {
     try {
       canvas.hidden = false;
-      view = RF3D.mount(canvas, { pad: 1.06, onturn: function () { cue.classList.add('off'); } });
+      view = RF3D.mount(canvas, { pad: 1.14, shift: .045, shadow: '#3b2f27', shadowOpacity: .2, onturn: function () { cue.classList.add('off'); } });
       view.use('kenang'); view.colour(RF.FRAMES.kenang.colours[0]);
       if (!RF.still) view.strip(1, true);
       view.paper(mine || A, null, function () { stage.classList.add('live'); cue.hidden = false; setTimeout(function () { view.strip(0); }, 450); });
