@@ -6,19 +6,26 @@ Static site, no build step. Open `index.html` through any local server:
 python3 -m http.server 8000
 ```
 
-- `index.html` homepage, led by Chapter 2 (photo strip frames)
-- `frames.html` the three frames in live 3D (`#kenang`, `#purnama`, `#sudut`): turn, change colour, try your own strip
-- `product.html` Flower Clicker product page (`#sun`, `#sak`, `#dai` pick the flower)
-- `checkout.html`, `thanks.html` checkout and order confirmation
-- `shop-config.json` prices (in sen) and shipping rates; the server reads prices from here, never from the browser
-- `functions/api/checkout.js` Cloudflare Pages Function that opens a Stripe Checkout session (FPX, card, GrabPay)
-- `assets/img/logo-*.svg` logo traced from the brand PNGs, recoloured with CSS masks
+- `index.html` homepage: the photobooth, three rooms, the colours, the Flower Clickers
+- `frames.html` the three frames in live 3D (`#kenang`, `#purnama`, `#sudut`)
+- `product.html` Flower Clicker (`#sun`, `#sak`, `#dai`)
+- `checkout.html`, `thanks.html`, `help.html`
+- `assets/js/booth.js` the photobooth: camera, countdown, four flashes, one strip. The camera needs https (or localhost). Without a camera it plays our own word strip and offers "Use my photos"
+- `assets/js/strip.js` builds the 2 x 6 in strip in the browser. Nothing is uploaded
 - `assets/js/frames3d.js` the live 3D. The three builders are copied from the "Rekaforma Photo Strip Frames" design file; if a frame changes there, copy its builder here again
-- `assets/js/strip.js` crops a visitor's own photo in the browser; nothing is uploaded
-- `assets/img/frames` Chapter 2 photos, one per colour for the bag, all on one stone backdrop (settings in `tools/render/frames-jobs.json`), and the two sample strips (drawn, not real people). Re-shoot with `node tools/render/frames.js jobs.json outdir`
-- `assets/img/studio` plinth and close-up renders on the stone backdrop
-- `assets/img/flower` product renders on transparent backgrounds, `assets/img/spin` 36-frame 360° turns
-- `tools/render` the scripts that made the renders from the Flower Clicker 3D model. They need `parts.js` (the model data exported from the Flower Clicker artifact, not committed: 10 MB) and `three@0.147.0` installed beside them.
+- `assets/js/site.js` catalogue, bag, header. `shop-config.json` prices (in sen) and delivery; the server reads prices from here, never from the browser
+- `functions/api/checkout.js` Cloudflare Pages Function that opens Stripe Checkout (FPX, card, GrabPay)
+- `assets/img/rooms` room photos and `assets/img/frames` one photo per colour, all rendered from the real models
+
+Fonts: Special Gothic Condensed One (titles) and Special Gothic (reading). Colours are at the top of `assets/css/site.css`: black, photo paper, film grey and one red. Everything else colourful is a product.
+
+## Making the photos again
+
+1. `node tools/render/export-models.js` with the site served on port 8765 writes the models
+2. `pip install bpy`, then `python tools/render/scenes.py outdir 0.9 40 desk corner bedside row close thumbs`
+3. `tools/render/strips.html` holds the word strips
+
+The Flower Clicker renders were made with the older scripts in `tools/render` (`render.html`, `shoot*.js`).
 
 ## Setting the frame prices
 
