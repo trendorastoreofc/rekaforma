@@ -3,18 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rekaforma · Frames for photobooth strips</title>
-<meta name="description" content="Frames for the 2 × 6 inch photobooth strip: Kenang, Purnama and Sudut. Designed and printed in small batches in our little studio.">
-<meta name="theme-color" content="#f3f1ed">
+<title>Rekaforma · Frames for your photobooth strip</title>
+<meta name="description" content="Take a photobooth strip right here, then give it somewhere to live. Kenang, Purnama and Sudut: frames for the 2 × 6 inch strip, designed and printed in small batches in Malaysia.">
+<meta name="theme-color" content="#141312">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-
-<div class="announce">Free delivery in Peninsular Malaysia over RM45<span class="xtra"> · Small batches, never restocked</span></div>
 
 <header class="header">
   <div class="wrap">
@@ -27,99 +25,110 @@
     </nav>
     <a class="brand" href="index.html" aria-label="Rekaforma home"><span class="logo" aria-hidden="true"></span></a>
     <div class="tools">
-      <button class="text-btn" type="button" data-open-bag>Bag (<span class="bag-count">0</span>)</button>
+      <button class="text-btn" type="button" data-open-bag>Bag <span class="bag-count">0</span></button>
     </div>
   </div>
 </header>
 
 <main>
-  <section class="hero-2">
-    <div class="wrap">
-      <div class="copy">
-        <h1>Take it out of your phone case.</h1>
-        <p>You know the one. Four photos, too close together, someone laughing. We made it a place to stand.</p>
-        <div class="acts">
-          <a class="btn" href="frames.html">See the frames</a>
-          <label class="btn ghost">Try your own strip<input class="sr" type="file" accept="image/*" data-strip></label>
+  <section class="enter" id="enter">
+    <div class="giant" aria-hidden="true">sen<br>yum</div>
+    <img class="still" src="assets/img/frames/kenang-still.webp" alt="A white Kenang frame on a wood-coloured block, holding a strip that reads 3, 2, 1, senyum" width="900" height="1100">
+    <canvas id="hero" tabindex="0" role="img" aria-label="The Kenang frame in 3D. Drag, or use the left and right arrow keys, to turn it." hidden></canvas>
+    <div class="wrap foot">
+      <div>
+        <h1>Frames for your photobooth strip.</h1>
+        <p>Take four photos right here and watch them drop into place.</p>
+      </div>
+      <div class="acts">
+        <div>
+          <button class="btn white" type="button" id="take"><i class="rec" aria-hidden="true"></i>Take your strip</button>
+          <label class="btn line-w">Use my photos<input class="sr" type="file" accept="image/*" multiple id="pick"></label>
         </div>
-      </div>
-      <div class="stage" id="heroStage">
-        <img class="still" src="assets/img/frames/kenang-still.webp" alt="Kenang, an ivory photo strip frame on a wood-coloured block, holding a black and white photobooth strip" width="900" height="1100">
-        <canvas id="heroCanvas" tabindex="0" role="img" aria-label="Kenang in 3D. Drag, or use the left and right arrow keys, to turn it." hidden></canvas>
-        <p class="cue" id="heroCue" hidden>Kenang, in Putih dan kayu. Drag to turn it.</p>
+        <p>Your photos stay on your device.</p>
       </div>
     </div>
   </section>
 
-  <section id="frames">
-    <div class="wrap opener">
-      <h2 class="t1">Three ways to keep one.</h2>
-      <p class="copy-l">Chapter 2 is three frames for the 2 × 6 inch photobooth strip. Each stands on its own, and the strip lifts out whenever you want a different one.</p>
+  <section>
+    <div class="wrap lead">
+      <h2 class="big">now give it<br>a place to live</h2>
+      <p>A strip in a drawer or a phone case gets forgotten. Three frames, three corners of the house.</p>
     </div>
-    <div class="film">
-      <a href="frames.html#kenang">
-        <img src="assets/img/frames/kenang.webp" alt="Kenang: a slim ivory frame leaning in a grooved, wood-coloured block" width="900" height="1260" loading="lazy">
-        <span class="cap"><b>Kenang</b><span>One strip, leaning back on a block</span><span data-price="kenang"></span></span>
-      </a>
-      <a href="frames.html#purnama">
-        <img src="assets/img/frames/purnama.webp" alt="Purnama: an ivory frame rising out of a small round-cornered tray" width="900" height="1260" loading="lazy">
-        <span class="cap"><b>Purnama</b><span>One strip, with a tray for rings and keys</span><span data-price="purnama"></span></span>
-      </a>
-      <a href="frames.html#sudut">
-        <img src="assets/img/frames/sudut.webp" alt="Sudut: an ivory frame with two wings around a fluted corner, holding two strips" width="900" height="1260" loading="lazy">
-        <span class="cap"><b>Sudut</b><span>Two strips, around a corner</span><span data-price="sudut"></span></span>
-      </a>
-      <div class="yours" id="yours">
-        <b>The fourth one is yours.</b>
-        <p id="yoursText">Choose a photo of your strip and see it in the frame. It never leaves your device.</p>
-        <label class="btn">Choose a photo<input class="sr" type="file" accept="image/*" data-strip></label>
+    <figure class="room full" id="desk"><img src="assets/img/rooms/desk.webp" alt="Kenang in white and wood on a desk in late afternoon light, beside a mug and two books" width="1980" height="1170" loading="lazy"><span class="clock" aria-hidden="true">4:30 pm</span></figure>
+    <div class="wrap about row">
+      <h3 class="big">kenang</h3>
+      <div><p>Means to remember, fondly. It leans back a little, so it faces you while you work.</p><span class="meta" data-meta="kenang"></span></div>
+      <a class="btn" href="frames.html#kenang">See Kenang</a>
+    </div>
+  </section>
+
+  <section class="night pair">
+    <figure class="room" id="bedside"><img src="assets/img/rooms/bedside.webp" alt="Purnama in white beside a round glowing lamp at night" width="1980" height="1170" loading="lazy" style="object-position:22% 50%"><span class="clock" aria-hidden="true">11:10 pm</span></figure>
+    <div class="about">
+      <h3 class="big">purnama</h3>
+      <p>The full moon. One smooth piece, with a tray that catches your rings and keys at the end of the day.</p>
+      <span class="meta" data-meta="purnama"></span>
+      <a class="btn white" href="frames.html#purnama">See Purnama</a>
+    </div>
+  </section>
+
+  <section class="pair flip">
+    <figure class="room" id="corner"><img src="assets/img/rooms/corner.webp" alt="Sudut in olive green on a pale shelf, with leaf shadows on the wall" width="1980" height="1170" loading="lazy" style="object-position:74% 50%"><span class="clock" aria-hidden="true">9:15 am</span></figure>
+    <div class="about">
+      <h3 class="big">sudut</h3>
+      <p>Means corner. Two strips face you at once, and about ten more hide behind, waiting their turn.</p>
+      <span class="meta" data-meta="sudut"></span>
+      <a class="btn" href="frames.html#sudut">See Sudut</a>
+    </div>
+  </section>
+
+  <section class="nine">
+    <div class="wrap lead">
+      <h2 class="big">pick your colour<br>before it goes</h2>
+      <p>Nine for Kenang, five each for Purnama and Sudut. We print one small batch. When a colour sells out, that is the last of it.</p>
+    </div>
+    <div class="pan" tabindex="0" role="group" aria-label="All nine Kenang colours"><img src="assets/img/rooms/row.webp" alt="Kenang in nine colours, standing in a row" width="2340" height="846" loading="lazy"></div>
+  </section>
+
+  <section class="fits">
+    <img src="assets/img/rooms/close.webp" alt="Close view of Kenang's grooved block and the strip behind its window" width="1350" height="1350" loading="lazy">
+    <div>
+      <h2 class="big">drop it in.<br>that's it.</h2>
+      <dl class="facts">
+        <div><dt>2 × 6 in</dt><dd>The size most photobooths print. It goes in from the top.</dd></div>
+        <div><dt>no glue</dt><dd>No tape or clips either. A hidden pocket holds both long edges.</dd></div>
+        <div><dt>any day</dt><dd>Lift it out and change it when you have a new favourite.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="klik" id="flowers">
+    <div class="stagek">
+      <h2 class="giant" aria-label="Klik">klik</h2>
+      <div class="petals">
+        <button type="button" aria-label="Press the Sunflower clicker"><img src="assets/img/flower/sun_top.webp" alt="" width="600" height="600" loading="lazy"></button>
+        <button type="button" aria-label="Press the Sakura clicker"><img src="assets/img/flower/sak_top.webp" alt="" width="600" height="600" loading="lazy"></button>
+        <button type="button" aria-label="Press the Daisy clicker"><img src="assets/img/flower/dai_top.webp" alt="" width="600" height="600" loading="lazy"></button>
       </div>
     </div>
-  </section>
-
-  <section class="section wrap"><div class="holds">
-    <img src="assets/img/frames/drop.webp" alt="A photo strip half way into an ivory Kenang frame, sliding in from the top" width="1100" height="1375" loading="lazy">
-    <div class="txt">
-      <h2 class="t1">In from the top. That is all.</h2>
-      <p class="copy-l">The strip drops into a hidden pocket and is held along both long edges, so a fan will not move it. No glue, no tape, no clips.</p>
-    </div>
-  </div></section>
-
-  <section class="wrap" style="padding-bottom:clamp(80px,11vw,160px)">
-    <div class="trio">
-      <figure><img src="assets/img/frames/detail-block.webp" alt="Close-up of Kenang's block, with fine grooves and the engraved rekaforma logo" width="1000" height="1000" loading="lazy"><figcaption><b>Kenang leans back 6°</b><p>Enough to face you from a desk or a bedside table. Lift the frame out of its block to pack it flat.</p></figcaption></figure>
-      <figure><img src="assets/img/frames/detail-tray.webp" alt="Close-up of Purnama's tray holding a key and two rings" width="1000" height="1000" loading="lazy"><figcaption><b>Purnama holds the small things</b><p>A 12 mm deep tray for the rings you take off and the keys you always lose.</p></figcaption></figure>
-      <figure><img src="assets/img/frames/detail-back.webp" alt="Sudut from behind, with spare strips stored in the back of each wing" width="1000" height="1000" loading="lazy"><figcaption><b>Sudut hides the rest</b><p>Two on show, and about ten more standing behind them. Swap the front pair when you feel like it.</p></figcaption></figure>
-    </div>
-  </section>
-
-  <section class="wrap" style="padding-bottom:clamp(80px,11vw,168px)">
-    <div class="why">
-      <p>Your phone holds thousands of photos, and you will scroll past almost all of them.</p>
-      <p>A strip is different. You squeezed into a small box with people you love. The light went off four times. Nobody was ready for the third one.</p>
-      <p class="soft">There is only one of it. It should be somewhere you can see.</p>
-    </div>
-  </section>
-
-  <section class="chap" id="flowers">
-    <img src="assets/img/studio/trio.webp" alt="Sakura, Sunflower and Daisy Clickers on three stone plinths" width="2000" height="1250" loading="lazy">
-    <div class="txt">
-      <h2 class="t1">Chapter 1 is still in bloom.</h2>
-      <p class="copy-l">The Flower Clicker: a keyboard switch set inside a flower. Every chapter is printed once, in a small batch. When these are gone, the season ends.</p>
+    <div class="wrap row">
+      <p>Go on, press one. The Flower Clicker has a real keyboard switch inside. It is our Chapter 1, still in bloom, and like every chapter it blooms once.</p>
       <a class="btn" href="product.html">Flower Clickers, RM15</a>
     </div>
   </section>
 
-  <section class="section wrap studio" id="studio">
-    <div class="txt">
-      <h2 class="t1">Our little studio.</h2>
-      <p class="copy-l">Reka means to design. Forma means shape. We only make our own designs, and we print them ourselves in small batches so we can look at every piece before it leaves.</p>
-      <p class="copy-l">Each colour is printed as its own part and never painted, so nothing chips.</p>
-    </div>
-    <div class="photos">
-      <!-- replace each div with <img src="assets/img/photos/hand.jpg" alt="..."> and printing.jpg when the photos are ready -->
-      <figure><div class="photo-slot">Photo coming soon:<br>a frame in hand</div></figure>
-      <figure><div class="photo-slot">Photo coming soon:<br>printing in the studio</div></figure>
+  <section class="studio" id="studio">
+    <div class="wrap">
+      <div class="txt">
+        <h2 class="big">our little studio</h2>
+        <p>Reka means to design. Forma means shape. We only make our own designs, and we print them ourselves in small batches so we can look at every piece before it leaves.</p>
+        <p>Each colour is printed as its own part and never painted, so nothing chips.</p>
+      </div>
+      <div class="soon">
+        <div class="photo-slot">Photo coming soon:<br>a frame in hand</div>
+        <div class="photo-slot">Photo coming soon:<br>printing in the studio</div>
+      </div>
     </div>
   </section>
 </main>
@@ -139,44 +148,33 @@
 
 <script src="assets/js/site.js"></script>
 <script src="assets/js/strip.js"></script>
+<script src="assets/js/booth.js"></script>
 <script src="assets/js/vendor/three.r128.min.js" defer></script>
 <script src="assets/js/frames3d.js" defer></script>
 <script>
-document.querySelectorAll('[data-price]').forEach(function (e) { e.textContent = RF.framePrice(e.dataset.price); });
+document.querySelectorAll('[data-meta]').forEach(function (el) { var f = RF.FRAMES[el.dataset.meta]; el.textContent = f.colours.length + ' colours · ' + RF.framePrice(el.dataset.meta); });
+document.querySelectorAll('.petals button').forEach(function (b) {
+  b.addEventListener('pointerdown', function () { RF.click(true); }); b.addEventListener('pointerup', function () { RF.click(false); });
+  b.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { RF.click(true); b.classList.add('down'); } });
+  b.addEventListener('keyup', function () { b.classList.remove('down'); });
+});
 document.addEventListener('DOMContentLoaded', function () {
-  var stage = document.getElementById('heroStage'), canvas = document.getElementById('heroCanvas'), cue = document.getElementById('heroCue');
-  var yours = document.getElementById('yours'), view = null, A = 'assets/img/frames/strip-a.webp', mine = RF.strip.saved();
-
-  function fourth(src) {
-    yours.classList.add('has');
-    yours.style.backgroundImage = 'linear-gradient(to top, rgba(243,241,237,.96) 34%, rgba(243,241,237,0) 72%), url(' + src + ')';
-    document.getElementById('yoursText').innerHTML = 'Now see it in <a href="frames.html#kenang">all three frames</a>.';
-  }
-  if (mine) fourth(mine);
-
+  var $ = function (id) { return document.getElementById(id); }, A = 'assets/img/frames/strip-a.webp', mine = RF.strip.saved(), view = null;
   if (window.RF3D && RF3D.ok) {
     try {
-      canvas.hidden = false;
-      view = RF3D.mount(canvas, { pad: 1.14, shift: .045, shadow: '#3b2f27', shadowOpacity: .2, onturn: function () { cue.classList.add('off'); } });
-      view.use('kenang'); view.colour(RF.FRAMES.kenang.colours[0]);
-      if (!RF.still) view.strip(1, true);
-      view.paper(mine || A, null, function () { stage.classList.add('live'); cue.hidden = false; setTimeout(function () { view.strip(0); }, 450); });
-    } catch (e) { canvas.hidden = true; view = null; }
+      $('hero').hidden = false;
+      view = RF3D.mount($('hero'), { pad: matchMedia('(max-width: 880px)').matches ? 1.12 : 1.34, shift: 0.1, shadow: '#000', shadowOpacity: .5 });
+      view.use('kenang'); view.colour({ hex: '#f1eee6', base: '#ae835b' }); view.strip(1, true);
+      view.paper(mine || A, null, function () { $('enter').classList.add('live'); setTimeout(function () { view.strip(0, RF.still); }, 250); });
+    } catch (e) { $('hero').hidden = true; view = null; }
   }
-
-  document.querySelectorAll('[data-strip]').forEach(function (inp) {
-    inp.addEventListener('change', function () {
-      if (!inp.files[0]) return;
-      RF.strip.read(inp.files[0]).then(function (src) {
-        fourth(src);
-        if (!view) { location.href = 'frames.html'; return; }
-        window.scrollTo({ top: 0, behavior: RF.still ? 'auto' : 'smooth' });
-        view.face(); view.strip(1, RF.still);
-        setTimeout(function () { view.paper(src, null, function () { view.strip(0); }); }, RF.still ? 0 : 900);
-      }, function (err) { RF.toast(err.message); });
-      inp.value = '';
-    });
-  });
+  function show(src) {
+    window.scrollTo({ top: 0 });
+    if (!view) { location.href = 'frames.html'; return; }
+    view.face(); view.strip(1, RF.still); setTimeout(function () { view.paper(src, null, function () { view.strip(0, RF.still); }); }, RF.still ? 0 : 700);
+  }
+  $('take').onclick = function () { RF.booth.open(show); };
+  $('pick').onchange = function () { var f = this.files; if (f.length) RF.strip.many(f).then(show, function (e) { RF.toast(e.message); }); this.value = ''; };
 });
 </script>
 </body>

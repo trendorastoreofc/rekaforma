@@ -42,7 +42,7 @@
   /* every frame colour is its own line in the bag, with an id like "kenang:putih-kayu" */
   Object.keys(RF.FRAMES).forEach(function (k) {
     var f = RF.FRAMES[k];
-    f.colours.forEach(function (c) { RF.CATALOG[k + ':' + c.key] = { frame: k, colour: c.key, name: f.name + ', ' + c.name, short: f.name, price: f.price, tint: '#e3dcd1', dot: c.hex }; });
+    f.colours.forEach(function (c) { RF.CATALOG[k + ':' + c.key] = { frame: k, colour: c.key, name: f.name + ', ' + c.name, short: f.name, price: f.price, tint: '#dddbd7', dot: c.hex }; });
   });
   /* display copies of shop-config.json; the server recalculates delivery itself */
   RF.FREE_OVER = 4500;

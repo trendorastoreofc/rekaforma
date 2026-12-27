@@ -1,3 +1,5 @@
 node_modules/
 tools/render/parts.js
 tools/render/out/
+tools/render/models/
+__pycache__/

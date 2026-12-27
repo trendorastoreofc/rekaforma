@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<style>body{margin:0;display:flex;gap:40px;background:#777;padding:0}.s{width:510px;height:1520px;box-sizing:border-box;padding:35px;display:grid;grid-template-rows:repeat(4,1fr);gap:25px}
+.w{position:relative;overflow:hidden;display:grid;place-items:center;font-family:"Special Gothic Condensed One";line-height:.8}
+.w span{position:relative;z-index:1}.k{background:#161514;color:#f4f2ee}.p{background:#f1efea;color:#161514}.g{background:#a7a39c;color:#161514}.r{background:#c23b2c;color:#f7f3ec}
+canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:overlay;opacity:.55}</style>
+<div class=s id=a style="background:#f7f5f1"></div><div class=s id=b style="background:#141312"></div><div class=s id=c style="background:#f7f5f1"></div>
+<script>
+const S={a:[['3','k',330],['2','g',330],['1','p',330],['senyum','r',152]],b:[['kau','p',240],['aku','g',240],['dia','k',240],['kita','r',240]],c:[['aku','g',240],['terima','k',178],['nikah','p',205],['nya','r',240]]};
+for(const k in S)document.getElementById(k).innerHTML=S[k].map((w,i)=>`<div class="w ${w[1]}"><canvas width=440 height=345 data-i="${i}"></canvas><span style="font-size:${w[2]}px;transform:translateY(${/[pqgyj]/.test(w[0])?-3:1}%)">${w[0]}</span></div>`).join('');
+document.querySelectorAll('canvas').forEach((c,n)=>{const g=c.getContext('2d'),d=g.createImageData(440,345);let s=n*7+3;const R=()=>(s=(s*16807)%2147483647)/2147483647;for(let y=0;y<345;y++)for(let x=0;x<440;x++){const r=Math.hypot((x-220)/300,(y-150)/250),v=128+70*(1-r*1.5)+(R()-.5)*52,i=(y*440+x)*4;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0)});
+</script>

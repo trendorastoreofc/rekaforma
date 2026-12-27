@@ -5,16 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kenang · Rekaforma</title>
 <meta name="description" content="Kenang, Purnama and Sudut: frames for the 2 × 6 inch photobooth strip. Turn them, change the colour, and try your own strip.">
-<meta name="theme-color" content="#f3f1ed">
+<meta name="theme-color" content="#141312">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-
-<div class="announce">Free delivery in Peninsular Malaysia over RM45<span class="xtra"> · Small batches, never restocked</span></div>
 
 <header class="header">
   <div class="wrap">
@@ -27,7 +25,7 @@
     </nav>
     <a class="brand" href="index.html" aria-label="Rekaforma home"><span class="logo" aria-hidden="true"></span></a>
     <div class="tools">
-      <button class="text-btn" type="button" data-open-bag>Bag (<span class="bag-count">0</span>)</button>
+      <button class="text-btn" type="button" data-open-bag>Bag <span class="bag-count">0</span></button>
     </div>
   </div>
 </header>
@@ -35,12 +33,14 @@
 <main>
   <div class="fit">
     <div class="stage" id="stage">
+      <div class="giant" id="giant" aria-hidden="true"><span>ken</span><span>ang</span></div>
       <img class="still" id="still" src="assets/img/frames/kenang_putih-kayu.webp" alt="" width="360" height="450">
       <canvas id="canvas" tabindex="0" role="img" aria-label="The frame in 3D. Drag, or use the left and right arrow keys, to turn it." hidden></canvas>
       <p class="cue" id="cue" hidden>Drag to turn it</p>
       <div class="tools-row">
-        <label class="btn" id="pickLabel"><span id="pickText">Try your own strip</span><input class="sr" type="file" accept="image/*" id="pick"></label>
-        <button class="btn ghost" type="button" id="lift" hidden>Lift the strip out</button>
+        <button class="btn" type="button" id="take" hidden><i class="rec" aria-hidden="true"></i><span>Take your strip</span></button>
+        <label class="btn ghost" id="pickLabel"><span id="pickText">Use my photos</span><input class="sr" type="file" accept="image/*" multiple id="pick"></label>
+        <button class="btn ghost" type="button" id="lift" hidden>Lift it out</button>
       </div>
     </div>
 
@@ -51,7 +51,7 @@
         <button type="button" data-f="sudut" aria-pressed="false">Sudut</button>
       </div>
       <div>
-        <h1 id="name">Kenang</h1>
+        <h1 class="sr" id="name">Kenang</h1>
         <div class="sub"><span id="holdsText"></span><b id="price"></b></div>
       </div>
       <p class="copy-l" id="about"></p>
@@ -109,6 +109,7 @@
 
 <script src="assets/js/site.js"></script>
 <script src="assets/js/strip.js"></script>
+<script src="assets/js/booth.js"></script>
 <script src="assets/js/vendor/three.r128.min.js" defer></script>
 <script src="assets/js/frames3d.js" defer></script>
 <script>
@@ -126,7 +127,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function paint() {
     var f = F(), c = C(), m = MORE[st.f];
     document.title = f.name + ' · Rekaforma';
-    $('name').textContent = f.name; $('holdsText').textContent = f.holds; $('price').textContent = RF.framePrice(st.f);
+    $('name').textContent = f.name; $('giant').className = 'giant ' + st.f; ['kenang:ken|ang', 'purnama:pur|nama', 'sudut:su|dut'].forEach(function (w) { w = w.split(':'); if (w[0] === st.f) w[1].split('|').forEach(function (t, i) { $('giant').children[i].textContent = t; }); }); $('holdsText').textContent = f.holds; $('price').textContent = RF.framePrice(st.f);
     $('about').textContent = m.about; $('sHold').textContent = m.hold; $('sParts').textContent = m.parts; $('sSize').textContent = f.size; $('sHow').textContent = m.how;
     $('colName').textContent = c.name;
     $('still').src = RF.img(id()); $('still').alt = f.name + ' in ' + c.name;
@@ -141,7 +142,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var on = f.price != null;
     $('add').disabled = !on; $('add').textContent = on ? 'Add to bag · ' + RF.rm(f.price * st.qty) : 'Price soon';
     $('qOut').textContent = st.qty;
-    $('lift').textContent = st.out ? 'Put the strip back' : 'Lift the strip out';
+    $('lift').textContent = st.out ? 'Put it back' : 'Lift it out';
     if (view) { view.use(st.f); view.colour(c); view.strip(st.out ? 1 : 0); }
   }
   $('sws').addEventListener('keydown', function (e) {
@@ -153,20 +154,17 @@ document.addEventListener('DOMContentLoaded', function () {
   if (window.RF3D && RF3D.ok) {
     try {
       $('canvas').hidden = false;
-      view = RF3D.mount($('canvas'), { pad: 1.4, shift: 0.09, shadow: '#3b2f27', shadowOpacity: .2, onturn: function () { $('cue').classList.add('off'); } });
-      view.use(st.f); view.paper(mine || A, mine ? null : B, function () { $('stage').classList.add('live'); $('cue').hidden = false; $('lift').hidden = false; });
+      view = RF3D.mount($('canvas'), { pad: matchMedia('(max-width: 880px)').matches ? 1.5 : 1.32, shift: matchMedia('(max-width: 880px)').matches ? 0.13 : 0.09, shadow: '#3b2f27', shadowOpacity: .2, onturn: function () { $('cue').classList.add('off'); } });
+      view.use(st.f); view.paper(mine || A, mine ? null : (st.f === 'sudut' ? 'assets/img/frames/strip-c.webp' : B), function () { $('stage').classList.add('live'); $('cue').hidden = false; $('lift').hidden = false; });
     } catch (e) { $('canvas').hidden = true; view = null; }
   }
-  if (!view) $('pickLabel').hidden = true;
-  if (mine) $('pickText').textContent = 'Change the photo';
+  if (view) $('take').hidden = false; else $('pickLabel').hidden = true;
 
-  $('pick').addEventListener('change', function () {
-    var file = this.files[0]; this.value = ''; if (!file) return;
-    RF.strip.read(file).then(function (src) {
-      mine = src; $('pickText').textContent = 'Change the photo'; view.strip(1, RF.still);
-      setTimeout(function () { view.paper(src, null, function () { st.out = false; paint(); }); }, RF.still ? 0 : 800);
-    }, function (err) { RF.toast(err.message); });
-  });
+  function show(src) {                                   /* lift the old strip out, swap it, drop the new one in */
+    mine = src; view.strip(1, RF.still); setTimeout(function () { view.paper(src, null, function () { st.out = false; paint(); }); }, RF.still ? 0 : 800);
+  }
+  $('take').onclick = function () { RF.booth.open(show); };
+  $('pick').addEventListener('change', function () { var f = this.files; if (f.length) RF.strip.many(f).then(show, function (err) { RF.toast(err.message); }); this.value = ''; });
   $('lift').onclick = function () { st.out = !st.out; paint(); };
   document.querySelectorAll('.tabs3 button').forEach(function (b) { b.onclick = function () { go(b.dataset.f, true); }; });
   $('qMinus').onclick = function () { st.qty = Math.max(1, st.qty - 1); paint(); };
