@@ -13,11 +13,46 @@
     'flower-sak': { flower: 'sak', meaning: 'Here briefly, remembered long.', name: 'Flower Clicker, Sakura', short: 'Sakura', price: 1500, tint: '#dcd6cb', dot: '#f4b6c8', line: 'Blush petals, deep pink centre, white band' },
     'flower-dai': { flower: 'dai', meaning: 'For new beginnings.', name: 'Flower Clicker, Daisy', short: 'Daisy', price: 1500, tint: '#dcd6cb', dot: '#f4f1e8', line: 'White petals, yellow centre, green band' }
   };
+  /* Chapter 2. price is in sen; null shows "Price soon" and keeps the frame out of the bag.
+     colours: key, name, frame colour, block colour (two-colour sets only), backdrop on the frames page */
+  RF.FRAMES = {
+    kenang: { name: 'Kenang', price: null, holds: 'Holds one strip', line: 'To remember, fondly.', size: '93 × 180 × 39 mm', colours: [
+      { key: 'putih-kayu', name: 'Putih dan kayu', hex: '#f1eee6', base: '#ae835b', field: '#93382f' },
+      { key: 'terakota-coklat', name: 'Terakota dan coklat', hex: '#b15533', base: '#4d3324', field: '#7d3a22' },
+      { key: 'beige-zaitun', name: 'Beige dan zaitun', hex: '#e8dbb7', base: '#68724d', field: '#525b3a' },
+      { key: 'putih-burgundy', name: 'Putih dan burgundy', hex: '#f1eee6', base: '#9d2235', field: '#6d1c29' },
+      { key: 'latte', name: 'Latte', hex: '#d3b7a7', base: null, field: '#a4806c' },
+      { key: 'ivory', name: 'Ivory', hex: '#f1eee6', base: null, field: '#93382f' },
+      { key: 'zaitun', name: 'Zaitun', hex: '#68724d', base: null, field: '#525b3a' },
+      { key: 'koko', name: 'Koko', hex: '#6f5034', base: null, field: '#4a3423' },
+      { key: 'butter', name: 'Butter', hex: '#f3e2a0', base: null, field: '#cfae58' } ] },
+    purnama: { name: 'Purnama', price: null, holds: 'Holds one strip, with a tray', line: 'The full moon.', size: '122 × 176 × 72 mm', colours: [
+      { key: 'butter', name: 'Butter', hex: '#f3e2a0', base: null, field: '#cfae58' },
+      { key: 'putih', name: 'Putih', hex: '#f1eee6', base: null, field: '#93382f' },
+      { key: 'kelabu', name: 'Kelabu muda', hex: '#d1d3d5', base: null, field: '#878d93' },
+      { key: 'terakota', name: 'Terakota', hex: '#b15533', base: null, field: '#7d3a22' },
+      { key: 'koko', name: 'Koko', hex: '#6f5034', base: null, field: '#4a3423' } ] },
+    sudut: { name: 'Sudut', price: null, holds: 'Holds two strips', line: 'A corner of your own.', size: '122 × 168 × 59 mm', colours: [
+      { key: 'zaitun', name: 'Zaitun', hex: '#68724d', base: null, field: '#525b3a' },
+      { key: 'latte', name: 'Latte', hex: '#d3b7a7', base: null, field: '#a4806c' },
+      { key: 'ivory', name: 'Ivory', hex: '#f1eee6', base: null, field: '#93382f' },
+      { key: 'koko', name: 'Koko', hex: '#6f5034', base: null, field: '#4a3423' },
+      { key: 'butter', name: 'Butter', hex: '#f3e2a0', base: null, field: '#cfae58' } ] }
+  };
+  /* every frame colour is its own line in the bag, with an id like "kenang:putih-kayu" */
+  Object.keys(RF.FRAMES).forEach(function (k) {
+    var f = RF.FRAMES[k];
+    f.colours.forEach(function (c) { RF.CATALOG[k + ':' + c.key] = { frame: k, colour: c.key, name: f.name + ', ' + c.name, short: f.name, price: f.price, tint: '#efe3cd', dot: c.hex }; });
+  });
   /* display copies of shop-config.json; the server recalculates delivery itself */
   RF.FREE_OVER = 4500;
   RF.SHIP = { west: 700, east: 1500, eastOver: 800 };
+  RF.framePrice = function (k) { var p = RF.FRAMES[k].price; return p == null ? 'Price soon' : 'RM' + (p / 100).toFixed(p % 100 ? 2 : 0); };
   RF.idFor = function (f) { return 'flower-' + f; };
-  RF.img = function (id, view) { return 'assets/img/flower/' + RF.CATALOG[id].flower + '_' + (view || 'top') + '.webp'; };
+  RF.img = function (id, view) {
+    var p = RF.CATALOG[id]; if (p.frame) return 'assets/img/frames/' + p.frame + '_' + p.colour + '.webp';
+    return 'assets/img/flower/' + RF.CATALOG[id].flower + '_' + (view || 'top') + '.webp';
+  };
   RF.rm = function (sen) { return 'RM' + (sen / 100).toFixed(sen % 100 ? 2 : 0); };
 
   /* storage that survives private mode */
@@ -25,13 +60,14 @@
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
   /* ---------- cart ---------- */
-  var cart = (load('rf-cart') || []).filter(function (l) { return RF.CATALOG[l.id] && l.qty > 0; });
+  var cart = (load('rf-cart') || []).filter(function (l) { return RF.CATALOG[l.id] && RF.CATALOG[l.id].price != null && l.qty > 0; });
   var listeners = [];
   RF.cart = {
     items: function () { return cart.slice(); },
     count: function () { return cart.reduce(function (n, l) { return n + l.qty; }, 0); },
     subtotal: function () { return cart.reduce(function (s, l) { return s + l.qty * RF.CATALOG[l.id].price; }, 0); },
     add: function (id, qty) {
+      if (!RF.CATALOG[id] || RF.CATALOG[id].price == null) return;
       var l = cart.find(function (x) { return x.id === id; });
       if (l) l.qty = Math.min(50, l.qty + qty); else cart.push({ id: id, qty: qty });
       commit();
@@ -75,7 +111,7 @@
     if (!drawer) return;
     var items = RF.cart.items();
     if (!items.length) {
-      body.innerHTML = '<div class="empty"><p>Your bag is empty.</p><a class="link" href="product.html">Shop Series 01</a></div>';
+      body.innerHTML = '<div class="empty"><p>Your bag is empty.</p><a class="link" href="frames.html">See the photo strip frames</a></div>';
       foot.innerHTML = '';
       return;
     }
@@ -88,8 +124,8 @@
       '<a class="btn block" href="checkout.html">Checkout · ' + RF.rm(RF.cart.subtotal()) + '</a>' +
       '<div class="pays" aria-label="Payment methods"><span>FPX</span><span>Visa</span><span>Mastercard</span><span>GrabPay</span></div>';
     if (sub < RF.FREE_OVER) {
-      var ups = Object.keys(RF.CATALOG).filter(function (id) { return !items.some(function (l) { return l.id === id; }); });
-      if (ups.length) body.insertAdjacentHTML('beforeend', '<div class="upsell"><span class="label">Complete the set</span>' + ups.map(function (id) {
+      var ups = Object.keys(RF.CATALOG).filter(function (id) { return RF.CATALOG[id].flower && !items.some(function (l) { return l.id === id; }); });
+      if (ups.length) body.insertAdjacentHTML('beforeend', '<div class="upsell"><span class="label">From Chapter 1</span>' + ups.map(function (id) {
         var p = RF.CATALOG[id];
         return '<button type="button" class="up" data-inc-new="' + id + '"><img src="' + RF.img(id) + '" alt=""><span>' + p.short + '<br><small>' + RF.rm(p.price) + '</small></span><b aria-hidden="true">+</b><span class="sr">Add ' + p.name + '</span></button>';
       }).join('') + '</div>');
@@ -166,17 +202,6 @@
   /* ---------- quick add buttons on cards ---------- */
   $$('[data-add]').forEach(function (b) {
     b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); RF.addToBag(b.dataset.add, 1); });
-  });
-
-  /* ---------- waitlist (front end only until an email tool is chosen) ---------- */
-  $$('form[data-waitlist]').forEach(function (f) {
-    f.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var note = $('.form-note', f.parentNode), input = $('input', f);
-      if (!input.value || input.validity.typeMismatch) { note.textContent = 'That email does not look right. Check it and try again.'; input.focus(); return; }
-      note.textContent = 'You are on the list. We will email you once, on launch day.';
-      input.value = '';
-    });
   });
 
   var yr = $('[data-year]'); if (yr) yr.textContent = new Date().getFullYear();

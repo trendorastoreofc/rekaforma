@@ -25,7 +25,11 @@ export async function onRequestPost({ request, env }) {
 
   const lines = [];
   for (const it of items) {
-    const p = config.products[it && it.id];
+    /* frames come as "kenang:putih-kayu", clickers as a plain id */
+    const [base, colour] = String((it && it.id) || '').split(':');
+    let p = Object.hasOwn(config.products, base) ? config.products[base] : null;
+    if (p && p.colours) p = Object.hasOwn(p.colours, colour || '') ? { ...p, name: `${p.name}, ${p.colours[colour]}` } : null;
+    if (p && !(p.price > 0)) p = null;
     const qty = Math.floor(Number(it && it.qty));
     if (!p || !(qty >= 1 && qty <= 50)) return json({ error: 'Something in your bag is no longer available. Refresh and try again.' }, 400);
     lines.push({ p, qty });

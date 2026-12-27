@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Checkout · Rekaforma</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#eeeae3">
+<meta name="theme-color" content="#f8f0e1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
 
 <header class="header">
   <div class="wrap">
-    <a class="text-btn" href="product.html" style="justify-self:start;grid-column:1;grid-row:1">← Shop</a>
+    <a class="text-btn" href="frames.html" style="justify-self:start;grid-column:1;grid-row:1">← Shop</a>
     <a class="brand" href="index.html" aria-label="Rekaforma home"><span class="logo" aria-hidden="true"></span></a>
     <span style="grid-column:3"></span>
   </div>
@@ -88,7 +88,7 @@
     var items = RF.cart.items();
     document.getElementById('lines').innerHTML = items.length
       ? items.map(function (l) { return RF.lineHTML(l, true); }).join('')
-      : '<div class="empty"><p>Your bag is empty.</p><a class="link" href="product.html">Shop Series 01</a></div>';
+      : '<div class="empty"><p>Your bag is empty.</p><a class="link" href="frames.html">See the photo strip frames</a></div>';
     var sub = RF.cart.subtotal(), z = zone(), over = cfg && cfg.freeOver != null && sub >= cfg.freeOver;
     var ship = z ? (over && cfg.shipping[z].priceOver != null ? cfg.shipping[z].priceOver : cfg.shipping[z].price) : null;
     document.getElementById('tSub').textContent = RF.rm(sub);

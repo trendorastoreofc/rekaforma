@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0}canvas{display:block}</style><canvas id="c"></canvas>
+<script src="../../assets/js/vendor/three.r128.min.js"></script><script src="../../assets/js/frames3d.js"></script>
+<script>
+/* Studio photos for the site. Each picture averages many renders with the lights moved a little each time,
+   which gives soft, natural shadows. Serve the repo and run: node tools/render/frames.js */
+window.shoot = async function(o){
+  const c = document.getElementById('c'); c.style.width = o.w + 'px'; c.style.height = o.h + 'px';
+  const v = RF3D.mount(c, {still:true, ratio:1, shadow:o.shadow, shadowOpacity:0.0001});
+  const items = o.items.map(it => {
+    const m = RF3D.build(it.f); RF3D.colour(m, it.c); m.apply(it.out || 0);
+    const g = new THREE.Group(); g.add(m.root); g.position.set(it.x || 0, it.y || 0, it.z || 0); g.rotation.y = (it.ry || 0)*Math.PI/180;
+    if (it.lift && m.explode) m.explode(it.lift);
+    if (it.noprops) m.root.traverse(n => { if (n.geometry && n.geometry.type === 'TorusGeometry') n.parent.visible = false; });
+    v.scene.add(g); return m; });
+  const T = new THREE.TextureLoader(), load = s => new Promise(r => { const t = T.load(s, () => r(t)); t.encoding = THREE.sRGBEncoding; t.anisotropy = 16; });
+  const [A, B] = await Promise.all([load('../../assets/img/frames/strip-a.webp'), load('../../assets/img/frames/strip-b.webp')]);
+  items.forEach((m, i) => { const s = o.items[i].swap; m.paper.a.map = s ? B : A; m.paper.b.map = s ? A : B; m.paper.a.needsUpdate = m.paper.b.needsUpdate = true; });
+  v.ground.visible = false;
+  if (o.set){                                             /* one curved sheet of paper: floor running up into a wall */
+    const p = [], R = o.R || 160, back = o.back || 260, W = 5000; p.push([1500, 0]);
+    for (let i = 0; i <= 40; i++){ const a = Math.PI/2*i/40; p.push([-back - R*Math.sin(a), R - R*Math.cos(a)]); } p.push([-back - R, 2500]);
+    const vs = [], ix = []; p.forEach(q => vs.push(-W, q[1], q[0], W, q[1], q[0])); for (let i = 0; i < p.length - 1; i++){ const a = i*2; ix.push(a, a+1, a+2, a+1, a+3, a+2); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(vs, 3)); g.setIndex(ix); g.computeVertexNormals();
+    const s = new THREE.Mesh(g, new THREE.MeshStandardMaterial({color:new THREE.Color(o.set).convertSRGBToLinear(), roughness:1, side:THREE.DoubleSide, envMapIntensity:o.env || 0.5})); s.receiveShadow = true; v.scene.add(s);
+  }
+  (o.blocks || []).forEach(b => { const g = b.r ? new THREE.CylinderGeometry(b.r, b.r, b.h, 128) : new THREE.BoxGeometry(b.w, b.h, b.d);
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({color:new THREE.Color(b.c || o.set).convertSRGBToLinear(), roughness:1, envMapIntensity:o.env || 0.5})); m.position.set(b.x || 0, b.h/2, b.z || 0); m.castShadow = m.receiveShadow = true; v.scene.add(m); });
+  v.renderer.setPixelRatio(1); v.renderer.setSize(o.w, o.h, false);
+  const cam = v.cam; cam.fov = o.fov || 20; cam.aspect = o.w/o.h; cam.updateProjectionMatrix();
+  const e = (o.el || 6)*Math.PI/180, a = (o.az || 0)*Math.PI/180, t = o.at || [0, 85, 0];
+  cam.position.set(t[0] + o.dist*Math.cos(e)*Math.sin(a), t[1] + o.dist*Math.sin(e), t[2] + o.dist*Math.cos(e)*Math.cos(a)); cam.lookAt(...t);
+  const key = v.key, K = o.key || [-260, 330, 230], N = o.n || 40, buf = new Float32Array(o.w*o.h*4), px = new Uint8Array(o.w*o.h*4), gl = v.renderer.getContext();
+  key.intensity = (o.keyI || 1.15)*0.7; key.shadow.mapSize.set(4096, 4096); key.shadow.radius = 2;
+  const S = o.reach || 260; Object.assign(key.shadow.camera, {left:-S, right:S, top:S, bottom:-S, near:40, far:1600}); key.shadow.camera.updateProjectionMatrix(); key.target.position.set(t[0], 60, 0);
+  const sky = new THREE.DirectionalLight(0xffffff, (o.keyI || 1.15)*0.42); sky.castShadow = true; sky.shadow.mapSize.set(2048, 2048); sky.shadow.bias = -0.0006; sky.shadow.normalBias = 0.8; Object.assign(sky.shadow.camera, {left:-S, right:S, top:S, bottom:-S, near:20, far:1800}); sky.target.position.set(t[0], 40, 0); v.scene.add(sky, sky.target);
+  const hal = (i, b) => { let f = 1, r = 0; while (i > 0){ f /= b; r += f*(i % b); i = Math.floor(i/b); } return r; };
+  for (let i = 1; i <= N; i++){
+    const u = hal(i, 2), w = hal(i, 3), sp = o.soft || 90; key.position.set(K[0] + (u - .5)*sp, K[1] + (w - .5)*sp, K[2] + (hal(i, 5) - .5)*sp);
+    const th = 2*Math.PI*w, r = Math.sqrt(u)*0.94, y = Math.sqrt(1 - r*r); sky.position.set(t[0] + r*Math.cos(th)*700, 40 + y*700, r*Math.sin(th)*700);
+    cam.setViewOffset(o.w, o.h, hal(i, 7) - .5, hal(i, 11) - .5, o.w, o.h);
+    v.renderer.render(v.scene, cam); gl.readPixels(0, 0, o.w, o.h, gl.RGBA, gl.UNSIGNED_BYTE, px); for (let k = 0; k < buf.length; k++) buf[k] += px[k];
+  }
+  const out = document.createElement('canvas'); out.width = o.w; out.height = o.h; const g2 = out.getContext('2d'), im = g2.createImageData(o.w, o.h);
+  for (let y = 0; y < o.h; y++) for (let x = 0; x < o.w*4; x++) im.data[y*o.w*4 + x] = buf[(o.h - 1 - y)*o.w*4 + x]/N;
+  g2.putImageData(im, 0, 0); v.stop(); return out.toDataURL('image/png');
+};
+</script>

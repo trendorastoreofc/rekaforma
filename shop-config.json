@@ -1,6 +1,43 @@
 {
   "currency": "myr",
   "products": {
+    "kenang": {
+      "name": "Photo strip frame, Kenang",
+      "price": null,
+      "colours": {
+        "putih-kayu": "Putih dan kayu",
+        "terakota-coklat": "Terakota dan coklat",
+        "beige-zaitun": "Beige dan zaitun",
+        "putih-burgundy": "Putih dan burgundy",
+        "latte": "Latte",
+        "ivory": "Ivory",
+        "zaitun": "Zaitun",
+        "koko": "Koko",
+        "butter": "Butter"
+      }
+    },
+    "purnama": {
+      "name": "Photo strip frame, Purnama",
+      "price": null,
+      "colours": {
+        "butter": "Butter",
+        "putih": "Putih",
+        "kelabu": "Kelabu muda",
+        "terakota": "Terakota",
+        "koko": "Koko"
+      }
+    },
+    "sudut": {
+      "name": "Photo strip frame, Sudut",
+      "price": null,
+      "colours": {
+        "zaitun": "Zaitun",
+        "latte": "Latte",
+        "ivory": "Ivory",
+        "koko": "Koko",
+        "butter": "Butter"
+      }
+    },
     "flower-sun": {
       "name": "Flower Clicker, Sunflower",
       "price": 1500
@@ -31,6 +68,6 @@
     "Sarawak",
     "Labuan"
   ],
-  "_note": "Prices are in sen (1500 = RM15). When the subtotal is at or above freeOver, each zone charges its priceOver instead of price (Peninsular free, East Malaysia RM8). Checkout refuses to run if a price is null.",
+  "_note": "Prices are in sen (1500 = RM15). A product with price null cannot be bought. When you set a frame price here, set the same number in RF.FRAMES in assets/js/site.js, which is what people see. When the subtotal is at or above freeOver, each zone charges its priceOver instead of price (Peninsular free, East Malaysia RM8). Checkout refuses to run if a price is null.",
   "freeOver": 4500
 }
