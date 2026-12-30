@@ -18,26 +18,17 @@
   RF.FRAMES = {
     kenang: { name: 'Kenang', price: 3500, holds: 'Holds one strip', line: 'To remember, fondly.', size: '93 × 180 × 39 mm', colours: [
       { key: 'putih-kayu', name: 'Putih dan kayu', hex: '#f1eee6', base: '#ae835b' },
-      { key: 'terakota-coklat', name: 'Terakota dan coklat', hex: '#b15533', base: '#4d3324' },
       { key: 'beige-zaitun', name: 'Beige dan zaitun', hex: '#e8dbb7', base: '#68724d' },
-      { key: 'putih-burgundy', name: 'Putih dan burgundy', hex: '#f1eee6', base: '#9d2235' },
       { key: 'latte', name: 'Latte', hex: '#d3b7a7', base: null },
-      { key: 'ivory', name: 'Ivory', hex: '#f1eee6', base: null },
-      { key: 'zaitun', name: 'Zaitun', hex: '#68724d', base: null },
-      { key: 'koko', name: 'Koko', hex: '#6f5034', base: null },
-      { key: 'butter', name: 'Butter', hex: '#f3e2a0', base: null } ] },
+      { key: 'ivory', name: 'Ivory', hex: '#f1eee6', base: null } ] },
     purnama: { name: 'Purnama', price: 3900, holds: 'Holds one strip, with a tray', line: 'The full moon.', size: '122 × 176 × 72 mm', colours: [
       { key: 'putih', name: 'Putih', hex: '#f1eee6', base: null },
-      { key: 'butter', name: 'Butter', hex: '#f3e2a0', base: null },
-      { key: 'kelabu', name: 'Kelabu muda', hex: '#d1d3d5', base: null },
-      { key: 'terakota', name: 'Terakota', hex: '#b15533', base: null },
-      { key: 'koko', name: 'Koko', hex: '#6f5034', base: null }  ] },
+      { key: 'koko', name: 'Koko', hex: '#6f5034', base: null } ] },
     sudut: { name: 'Sudut', price: 4900, holds: 'Holds two strips', line: 'A corner of your own.', size: '122 × 168 × 59 mm', colours: [
       { key: 'ivory', name: 'Ivory', hex: '#f1eee6', base: null },
       { key: 'zaitun', name: 'Zaitun', hex: '#68724d', base: null },
       { key: 'latte', name: 'Latte', hex: '#d3b7a7', base: null },
-      { key: 'koko', name: 'Koko', hex: '#6f5034', base: null },
-      { key: 'butter', name: 'Butter', hex: '#f3e2a0', base: null }  ] }
+      { key: 'koko', name: 'Koko', hex: '#6f5034', base: null } ] }
   };
   /* every frame colour is its own line in the bag, with an id like "kenang:putih-kayu" */
   Object.keys(RF.FRAMES).forEach(function (k) {

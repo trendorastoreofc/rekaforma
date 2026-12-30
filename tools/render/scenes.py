@@ -154,11 +154,13 @@ def sweep(col, at=4.5):
     m = mat('sweep', col, .95); bm = bmesh.new(); p = [(-30, 0)]+[(at+3*math.sin(a*math.pi/40), 3-3*math.cos(a*math.pi/40)) for a in range(21)]+[(at+3, 40)]; A = [bm.verts.new((-40, y, z)) for y, z in p]; B = [bm.verts.new((40, y, z)) for y, z in p]
     for i in range(len(p)-1): bm.faces.new((A[i], B[i], B[i+1], A[i+1]))
     me = bpy.data.meshes.new('sw'); bm.to_mesh(me); bm.free(); add(me, [m])
-def row(s):
-    s.render.resolution_x, s.render.resolution_y = 2600, 940; world(s, '#ffffff', .75); sweep('#dedbd6', 6)
-    order = [2, 0, 8, 4, 5, 3, 1, 6, 7]
-    for i, k in enumerate(order): key, c, b = COL['kenang'][k]; frame('kenang', c, b, ((i-4)*1.06, 0, 0), 24, ('abc'[i % 3], 'a'))
-    sun((-6, -5, 7), (0, 0, 0), 3.2, (1, .95, .88), 5); area((5, -9, 6), (0, 0, 1), 200, 6); cam((-1.6, -24, 3.6), (-.02, 0, .86), 88)
+def row(s):                                                      # every option on sale, in one line
+    s.render.resolution_x, s.render.resolution_y = 2600, 860; world(s, '#ffffff', .75); sweep('#dedbd6', 6)
+    line = [('kenang', 'putih-kayu'), ('sudut', 'zaitun'), ('kenang', 'latte'), ('purnama', 'putih'), ('sudut', 'koko'), ('kenang', 'beige-zaitun'), ('sudut', 'latte'), ('purnama', 'koko'), ('kenang', 'ivory'), ('sudut', 'ivory')]
+    wide = {'kenang': 1.04, 'purnama': 1.38, 'sudut': 1.36}; x = -sum(wide[k] for k, _ in line)/2
+    for i, (kind, key) in enumerate(line):
+        _, c, b = next(q for q in COL[kind] if q[0] == key); frame(kind, c, b, (x+wide[kind]/2, 0, 0), {'kenang': 20, 'purnama': 16, 'sudut': 0}[kind], ('abc'[i % 3], 'bca'[i % 3])); x += wide[kind]
+    sun((-6, -5, 7), (0, 0, 0), 3.2, (1, .95, .88), 5); area((5, -9, 6), (0, 0, 1), 200, 6); cam((-1.6, -28, 4.0), (0, 0, .84), 78)
 def close(s):
     s.render.resolution_x, s.render.resolution_y = 1500, 1500; world(s, '#cfd8e6', .5); box(40, 9, .4, (0, 1.2, -.4), mat('desk', rough=.42, wood=('#6e4527', '#a87748'))); box(60, .2, 30, (0, 6, -8), mat('wall', '#cfc6b8', .95), bev=0)
     frame('kenang', IV, WOOD, (0, 0, 0), 26, ('a', 'b'), layers=True); sun((-7.5, -5, 4.6), (0, 0, .4), 6.5, (1, .78, .55), 1.4); area((4, -8, 5), (0, 0, .5), 110, 5, (.86, .92, 1)); cam((.9, -6.2, 1.15), (.05, 0, .47), 150, (.05, -.35, .3), 4)

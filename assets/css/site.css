@@ -133,7 +133,7 @@ label.btn:focus-within { outline: 2px solid currentColor; outline-offset: 3px; }
 
 @media (max-width: 880px) { #desk img { object-position: 80% 50%; } #corner img { object-position: 83% 50% !important; } #bedside img { object-position: 14% 50% !important; } }
 
-/* nine colours */
+/* all the colours */
 .nine { background: var(--set); padding-top: clamp(64px, 8vw, 130px); }
 .nine .lead { padding-block: 0; }
 .nine .pan { overflow-x: auto; scrollbar-width: none; margin-top: 12px; }
