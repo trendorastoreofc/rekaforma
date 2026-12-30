@@ -3,7 +3,7 @@
   "products": {
     "kenang": {
       "name": "Photo strip frame, Kenang",
-      "price": null,
+      "price": 3500,
       "colours": {
         "putih-kayu": "Putih dan kayu",
         "terakota-coklat": "Terakota dan coklat",
@@ -18,7 +18,7 @@
     },
     "purnama": {
       "name": "Photo strip frame, Purnama",
-      "price": null,
+      "price": 3900,
       "colours": {
         "butter": "Butter",
         "putih": "Putih",
@@ -29,7 +29,7 @@
     },
     "sudut": {
       "name": "Photo strip frame, Sudut",
-      "price": null,
+      "price": 4900,
       "colours": {
         "zaitun": "Zaitun",
         "latte": "Latte",

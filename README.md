@@ -29,7 +29,7 @@ The Flower Clicker renders were made with the older scripts in `tools/render` (`
 
 ## Setting the frame prices
 
-The frames show "Price soon" and cannot be bought until a price is set. Put the same number (in sen, 3900 = RM39) in two places: `price` for each frame in `RF.FRAMES` at the top of `assets/js/site.js`, which people see, and `products` in `shop-config.json`, which is what they are charged.
+Kenang RM35, Purnama RM39, Sudut RM49. To change one, put the same number (in sen, 3900 = RM39) in two places: `price` for that frame in `RF.FRAMES` at the top of `assets/js/site.js`, which people see, and `products` in `shop-config.json`, which is what they are charged. `null` in both shows "Price soon" and takes the frame off sale.
 
 ## Going live
 
@@ -39,6 +39,6 @@ The frames show "Price soon" and cannot be bought until a price is set. Put the 
 4. In the Pages project settings add `STRIPE_SECRET_KEY` and `SITE_URL`.
 5. Test with a `sk_test_` key and Stripe's test FPX bank, then switch to the live key.
 
-Still to fill: the three frame prices, and two real photos. Save the photos as `assets/img/photos/hand.jpg` and `assets/img/photos/printing.jpg`, then replace the two `photo-slot` boxes in `index.html`.
+Still to fill: two real photos. Save the photos as `assets/img/photos/hand.jpg` and `assets/img/photos/printing.jpg`, then replace the two `photo-slot` boxes in `index.html`.
 
 Delivery rules live in `shop-config.json`: Peninsular RM7, free from RM45; Sabah, Sarawak and Labuan RM15, or RM8 from RM45.

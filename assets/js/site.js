@@ -16,7 +16,7 @@
   /* Chapter 2. price is in sen; null shows "Price soon" and keeps the frame out of the bag.
      colours: key, name, frame colour, block colour (two-colour sets only) */
   RF.FRAMES = {
-    kenang: { name: 'Kenang', price: null, holds: 'Holds one strip', line: 'To remember, fondly.', size: '93 × 180 × 39 mm', colours: [
+    kenang: { name: 'Kenang', price: 3500, holds: 'Holds one strip', line: 'To remember, fondly.', size: '93 × 180 × 39 mm', colours: [
       { key: 'putih-kayu', name: 'Putih dan kayu', hex: '#f1eee6', base: '#ae835b' },
       { key: 'terakota-coklat', name: 'Terakota dan coklat', hex: '#b15533', base: '#4d3324' },
       { key: 'beige-zaitun', name: 'Beige dan zaitun', hex: '#e8dbb7', base: '#68724d' },
@@ -26,13 +26,13 @@
       { key: 'zaitun', name: 'Zaitun', hex: '#68724d', base: null },
       { key: 'koko', name: 'Koko', hex: '#6f5034', base: null },
       { key: 'butter', name: 'Butter', hex: '#f3e2a0', base: null } ] },
-    purnama: { name: 'Purnama', price: null, holds: 'Holds one strip, with a tray', line: 'The full moon.', size: '122 × 176 × 72 mm', colours: [
+    purnama: { name: 'Purnama', price: 3900, holds: 'Holds one strip, with a tray', line: 'The full moon.', size: '122 × 176 × 72 mm', colours: [
       { key: 'putih', name: 'Putih', hex: '#f1eee6', base: null },
       { key: 'butter', name: 'Butter', hex: '#f3e2a0', base: null },
       { key: 'kelabu', name: 'Kelabu muda', hex: '#d1d3d5', base: null },
       { key: 'terakota', name: 'Terakota', hex: '#b15533', base: null },
       { key: 'koko', name: 'Koko', hex: '#6f5034', base: null }  ] },
-    sudut: { name: 'Sudut', price: null, holds: 'Holds two strips', line: 'A corner of your own.', size: '122 × 168 × 59 mm', colours: [
+    sudut: { name: 'Sudut', price: 4900, holds: 'Holds two strips', line: 'A corner of your own.', size: '122 × 168 × 59 mm', colours: [
       { key: 'ivory', name: 'Ivory', hex: '#f1eee6', base: null },
       { key: 'zaitun', name: 'Zaitun', hex: '#68724d', base: null },
       { key: 'latte', name: 'Latte', hex: '#d3b7a7', base: null },
